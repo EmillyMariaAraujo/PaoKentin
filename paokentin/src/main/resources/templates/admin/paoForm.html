@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::main})}">
+  <main>
+
+    <form class="card"
+          th:action="@{/admin/paes}"  
+          th:object="${pao}"           
+          method="post">
+
+      <input type="hidden" th:field="*{id}"/>
+
+      <h2 th:text="*{nome != null} ? 'Editar pão' : 'Novo pão'">Pão</h2>
+
+      <label>
+        Nome
+        <input th:field="*{nome}" placeholder="Ex.: Francês" required />
+      </label>
+
+      <label>
+        Tempo de preparo (min)
+        <input th:field="*{tempoPreparoMin}" type="number" min="0" step="1" placeholder="0" required />
+      </label>
+
+      <label>
+        Descrição
+        <textarea th:field="*{descricao}" rows="3" placeholder="Notas sobre o pão..."></textarea>
+      </label>
+
+<label>Cor</label>
+<div class="swatch-group">
+  <input type="radio" id="cor1" name="cor" value="#E57373" checked>
+  <label for="cor1" class="swatch" style="--c:#E57373"></label>
+
+  <input type="radio" id="cor2" name="cor" value="#F48FB1">
+  <label for="cor2" class="swatch" style="--c:#F48FB1"></label>
+
+  <input type="radio" id="cor3" name="cor" value="#BA68C8">
+  <label for="cor3" class="swatch" style="--c:#BA68C8"></label>
+
+  <input type="radio" id="cor4" name="cor" value="#64B5F6">
+  <label for="cor4" class="swatch" style="--c:#64B5F6"></label>
+
+  <input type="radio" id="cor5" name="cor" value="#4DB6AC">
+  <label for="cor5" class="swatch" style="--c:#4DB6AC"></label>
+
+  <input type="radio" id="cor6" name="cor" value="#81C784">
+  <label for="cor6" class="swatch" style="--c:#81C784"></label>
+
+  <input type="radio" id="cor7" name="cor" value="#FFD54F">
+  <label for="cor7" class="swatch" style="--c:#FFD54F"></label>
+
+  <input type="radio" id="cor8" name="cor" value="#FFB74D">
+  <label for="cor8" class="swatch" style="--c:#FFB74D"></label>
+
+  <input type="radio" id="cor9" name="cor" value="#A1887F">
+  <label for="cor9" class="swatch" style="--c:#A1887F"></label>
+
+  <input type="radio" id="cor10" name="cor" value="#795548">
+  <label for="cor10" class="swatch" style="--c:#795548"></label>
+</div>
+
+
+
+      <div class="actions">
+        <button class="button" type="submit">Salvar</button>
+        <a class="button ghost" th:href="@{/admin/paes}">Cancelar</a>
+      </div>
+    </form>
+
+
+  </main>
+</html>
